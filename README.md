@@ -1,6 +1,6 @@
 # RetroA-Classic Emu
 
-Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Basis von **Godot 4** und dem **libretro-PUAE-Core** für **Linux** und **Android**.
+Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Basis von **Godot 4** und dem **libretro-PUAE-Core** für **Linux**, **Windows 11** und **Android**.
 
 ---
 
@@ -19,6 +19,14 @@ Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Ba
   - Unterstützung für `.adf`, `.adz`, `.dms`, `.ipf`, `.lha` (WHDLoad) und `.hdf`
   - Konfigurierbarer Chip-, Slow-, Z2- und Z3-Fast-RAM sowie PAL/NTSC-Umschaltung
   - Eingebauter AROS-Kickstart-Fallback für den sofortigen Start ohne Original-ROMs
+
+---
+
+## Installation & Hinweise je Plattform
+
+- **Android (`.apk`):** In den Android-Einstellungen *„Apps aus unbekannten Quellen installieren“* erlauben, die `.apk` installieren und beim ersten Start den Speicherzugriff für deinen Spiele-Ordner freigeben.
+- **Linux (`x86_64`):** Das `.zip`-Archiv entpacken und `RetroA-Classic-Emu.x86_64` ausführen (ggf. vorher `chmod +x RetroA-Classic-Emu.x86_64`).
+- **Windows 11 (`x64`):** Da die `.exe` nicht kommerziell digital signiert ist, erscheint beim ersten Start der Windows-SmartScreen-Hinweis (*„Der Computer wurde durch Windows geschützt“*). Klicke dort auf **„Weitere Informationen“ -> „Trotzdem ausführen“** – oder setze vor dem Entpacken unter *Rechtsklick auf die `.zip`-Datei -> Eigenschaften* ganz unten den Haken bei **„Zulassen“**.
 
 ---
 

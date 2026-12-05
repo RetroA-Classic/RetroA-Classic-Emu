@@ -51,6 +51,8 @@ Aus urheberrechtlichen Gründen enthält dieses Repository **keine Kickstart-ROM
 - **libretro-PUAE (UAE / WinUAE)** – lizenziert unter der **GNU General Public License v2 (GPLv2)** ([Quellcode](https://github.com))
 - **libretro-thumbnails** – Community-Cover-Datenbank ([Repository](https://github.com))
 
+- **Entwicklung:** Dieses Projekt wurde mit Unterstützung von KI-Assistenten entwickelt und getestet.
+
 ---
 
 ## Rechtlicher Hinweis

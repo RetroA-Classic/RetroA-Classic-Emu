@@ -763,24 +763,40 @@ func _apply_core_settings() -> void:
 	var gewaehlte_datei: String = bios_dateien[clampi(opt_bios.selected, 0, bios_dateien.size() - 1)]
 	var bios_vollpfad: String = paths["sys"].path_join(gewaehlte_datei)
 
-	emulator.set_core_option("puae_model", gewaehltes_modell)
-	if FileAccess.file_exists(bios_vollpfad):
+	var has_kickstart: bool = FileAccess.file_exists(bios_vollpfad)
+	if has_kickstart:
+		emulator.set_core_option("puae_model", gewaehltes_modell)
 		emulator.set_core_option("puae_kickstart", gewaehlte_datei)
-		emulator.set_core_option("puae_aros_bootstrap", "disabled")
 	else:
-		# Gewähltes Kickstart-ROM ist nicht vorhanden -> PUAE nutzt automatisch das eingebaute AROS-ROM!
-		emulator.set_core_option("puae_kickstart", "auto")
-		emulator.set_core_option("puae_aros_bootstrap", "enabled")
+		# Ohne Spiel / Diskette -> A500+ (Katze sofort ohne IDE-Delay)
+		# Bei WHDLoad (.lha / .hdf) -> A1200 (68020 CPU für WHDLoad-Slaves!)
+		var is_hdd_or_whd: bool = selected_hdd_path != ""
+		var aros_modell: String = "A1200" if (gewaehltes_modell == "A1200" or is_hdd_or_whd) else "A500+"
+		emulator.set_core_option("puae_model", aros_modell)
+		emulator.set_core_option("puae_kickstart", "aros")
 
-		# RAM-Werte über deine definierten *_CORE_VALS an den PUAE-Core übergeben
-	if slider_chip:
-		emulator.set_core_option("puae_chipmem_size", CHIP_CORE_VALS[clampi(int(slider_chip.value), 0, 3)])
-	if slider_slow:
-		emulator.set_core_option("puae_bogomem_size", SLOW_CORE_VALS[clampi(int(slider_slow.value), 0, 3)])
-	if slider_z2:
-		emulator.set_core_option("puae_fastmem_size", Z2_CORE_VALS[clampi(int(slider_z2.value), 0, 3)])
-	if slider_z3:
-		emulator.set_core_option("puae_z3mem_size", Z3_CORE_VALS[clampi(int(slider_z3.value), 0, 3)])
+	# Numerische RAM-Werte für PUAE 5.x
+	var chip_nums: Array[String] = ["1", "2", "4", "8"]      # 512KB, 1MB, 2MB, 4MB
+	var slow_nums: Array[String] = ["0", "1", "2", "3"]      # 0KB, 512KB, 1MB, 1.5MB
+	var z2_nums: Array[String]   = ["0", "2", "4", "8"]      # 0MB, 2MB, 4MB, 8MB
+	var z3_nums: Array[String]   = ["0", "8", "16", "32"]    # 0MB, 8MB, 16MB, 32MB
+
+	var chip_val: String = chip_nums[clampi(int(slider_chip.value), 0, 3)] if slider_chip else "2"
+	var slow_val: String = slow_nums[clampi(int(slider_slow.value), 0, 3)] if slider_slow else "0"
+	var z2_val: String   = z2_nums[clampi(int(slider_z2.value), 0, 3)] if slider_z2 else "0"
+	var z3_val: String   = z3_nums[clampi(int(slider_z3.value), 0, 3)] if slider_z3 else "0"
+
+	if not has_kickstart:
+		# Ausgebauter Amiga 600HD für AROS-Fallback & WHDLoad: 2 MB Chip-RAM ("4"), 0 Slow ("0") und mind. 4 MB Z2-Fast ("4")
+		chip_val = "4"
+		slow_val = "0"
+		if z2_val == "0" or z2_val == "2":
+			z2_val = "4"
+
+	emulator.set_core_option("puae_chipmem_size", chip_val)
+	emulator.set_core_option("puae_bogomem_size", slow_val)
+	emulator.set_core_option("puae_fastmem_size", z2_val)
+	emulator.set_core_option("puae_z3mem_size", z3_val)
 
 	# 3. Grafik & Statusleiste
 	var video_std = "PAL" if opt_pal_ntsc.selected == 0 else "NTSC"
@@ -1164,10 +1180,22 @@ func _setup_platform_paths() -> Dictionary:
 			"sys": ProjectSettings.globalize_path(bios_target)
 		}
 	else:
-		return {
-			"core": ProjectSettings.globalize_path("res://bin/puae_libretro.so"),
-			"sys": ProjectSettings.globalize_path("res://bin")
-		}
+		var is_win: bool = OS.get_name() == "Windows"
+		var core_file: String = "puae_libretro.dll" if is_win else "puae_libretro.so"
+		if OS.has_feature("editor"):
+			return {
+				"core": ProjectSettings.globalize_path("res://bin/" + core_file),
+				"sys": ProjectSettings.globalize_path("res://bin")
+			}
+		else:
+			var exe_dir: String = OS.get_executable_path().get_base_dir()
+			var core_path: String = exe_dir.path_join(core_file)
+			if not FileAccess.file_exists(core_path):
+				core_path = exe_dir.path_join("bin").path_join(core_file)
+			return {
+				"core": core_path,
+				"sys": exe_dir.path_join("bin")
+			}
 
 func _open_file_picker() -> void:
 	if not file_dialog:

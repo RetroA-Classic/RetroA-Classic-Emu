@@ -5,5 +5,8 @@ compatibility_minimum = "4.1"
 [libraries]
 linux.debug.x86_64 = "res://bin/libamiga_emulator.so"
 linux.release.x86_64 = "res://bin/libamiga_emulator.so"
+windows.debug.x86_64 = "res://bin/libamiga_emulator.dll"
+windows.release.x86_64 = "res://bin/libamiga_emulator.dll"
 android.debug.arm64 = "res://bin/android/libamiga_emulator.android.template_release.arm64.so"
 android.release.arm64 = "res://bin/android/libamiga_emulator.android.template_release.arm64.so"
+

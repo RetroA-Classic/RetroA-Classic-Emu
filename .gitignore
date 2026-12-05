@@ -64,5 +64,9 @@ CLAUDE.md
 .DS_Store
 Thumbs.db
 *~
+# Kompilierte Windows-/Linux-Cores & MinGW-Hilfsdateien
+*.exp
+*.lib
+godot_project/bin/puae_libretro.dll
 
 godot_project/android/

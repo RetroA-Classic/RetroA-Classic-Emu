@@ -26,8 +26,8 @@ Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Ba
 
 Aus urheberrechtlichen Gründen enthält dieses Repository **keine Kickstart-ROMs und keine Spiele**.
 
-1. **AROS-Fallback (Sofort startklar):** Ohne eigene Kickstart-Dateien nutzt der Emulator automatisch das freie AROS-ROM.
-2. **Original-Kickstart-ROMs (Optional):** Lege deine legal erworbenen Kickstart-Dateien in das `system/`-Verzeichnis (oder nutze den ROM-Importer im Einstellungsmenü):
+1. **AROS-Fallback (Sofort startklar für Disketten):** Ohne eigene Kickstart-Dateien nutzt der Emulator automatisch das freie AROS-ROM – damit starten Disketten-Images (`.adf`, `.adz`, `.dms`) sofort.
+2. **Original-Kickstart-ROMs (Erforderlich für WHDLoad `.lha` & maximale Kompatibilität):** Für WHDLoad-Archive (`.lha`) werden aus technischen Gründen originale Kickstart-ROMs benötigt. Lege deine legal erworbenen Kickstart-Dateien in das `system/`-Verzeichnis (oder nutze den ROM-Importer im Einstellungsmenü):
    - `kick34005.A500` (Kickstart 1.3 – Amiga 500)
    - `kick37175.A500` (Kickstart 2.04 – Amiga 500+)
    - `kick37350.A600` (Kickstart 2.05 – Amiga 600)

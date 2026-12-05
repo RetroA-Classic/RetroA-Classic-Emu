@@ -9,7 +9,22 @@
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/classes/viewport.hpp>
 #include <godot_cpp/classes/os.hpp>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#define DYLIB_HANDLE void*
+#define DYLIB_OPEN(path) ((void*)LoadLibraryA(path))
+#define DYLIB_SYM(handle, name) ((void*)GetProcAddress((HMODULE)(handle), name))
+#define DYLIB_CLOSE(handle) FreeLibrary((HMODULE)(handle))
+#define DYLIB_ERROR() ("Win32 Error " + String::num_int64(GetLastError()))
+#else
 #include <dlfcn.h>
+#define DYLIB_HANDLE void*
+#define DYLIB_OPEN(path) dlopen(path, RTLD_NOW)
+#define DYLIB_SYM(handle, name) dlsym(handle, name)
+#define DYLIB_CLOSE(handle) dlclose(handle)
+#define DYLIB_ERROR() String(dlerror())
+#endif
 #include <cstring>
 #include <cstdarg>
 #include <cstdio>
@@ -632,32 +647,32 @@ void AmigaEmulator::start_emulator(const String &disk_path) {
     String sys_dir   = system_dir.is_empty() ? ps->globalize_path("res://bin") : ps->globalize_path(system_dir);
     system_dir_c = std::string(sys_dir.utf8().get_data());
 
-    core_handle = dlopen(core_file.utf8().get_data(), RTLD_NOW);
+    core_handle = DYLIB_OPEN(core_file.utf8().get_data());
     if (!core_handle) {
-        UtilityFunctions::printerr(String("[AmigaEmulator] Core konnte nicht geladen werden (") + core_file + "): " + dlerror());
+        UtilityFunctions::printerr(String("[AmigaEmulator] Core konnte nicht geladen werden (") + core_file + "): " + DYLIB_ERROR());
         return;
     }
-    *(void**)(&core_init) = dlsym(core_handle, "retro_init");
-    *(void**)(&core_deinit) = dlsym(core_handle, "retro_deinit");
-    *(void**)(&core_run) = dlsym(core_handle, "retro_run");
-    *(void**)(&core_reset) = dlsym(core_handle, "retro_reset");
-    *(void**)(&core_unload_game) = dlsym(core_handle, "retro_unload_game");
-    *(void**)(&core_set_environment) = dlsym(core_handle, "retro_set_environment");
-    *(void**)(&core_set_video_refresh) = dlsym(core_handle, "retro_set_video_refresh");
-    *(void**)(&core_set_audio_sample) = dlsym(core_handle, "retro_set_audio_sample");
-    *(void**)(&core_set_audio_sample_batch) = dlsym(core_handle, "retro_set_audio_sample_batch");
-    *(void**)(&core_set_input_poll) = dlsym(core_handle, "retro_set_input_poll");
-    *(void**)(&core_set_input_state) = dlsym(core_handle, "retro_set_input_state");
-    *(void**)(&core_load_game) = dlsym(core_handle, "retro_load_game");
-    *(void**)(&core_set_controller_port_device) = dlsym(core_handle, "retro_set_controller_port_device");
-    *(void**)(&core_set_controller_port_device) = dlsym(core_handle, "retro_set_controller_port_device");
-    *(void**)(&core_serialize_size) = dlsym(core_handle, "retro_serialize_size");
-    *(void**)(&core_serialize) = dlsym(core_handle, "retro_serialize");
-    *(void**)(&core_unserialize) = dlsym(core_handle, "retro_unserialize");
+    *(void**)(&core_init) = DYLIB_SYM(core_handle, "retro_init");
+    *(void**)(&core_deinit) = DYLIB_SYM(core_handle, "retro_deinit");
+    *(void**)(&core_run) = DYLIB_SYM(core_handle, "retro_run");
+    *(void**)(&core_reset) = DYLIB_SYM(core_handle, "retro_reset");
+    *(void**)(&core_unload_game) = DYLIB_SYM(core_handle, "retro_unload_game");
+    *(void**)(&core_set_environment) = DYLIB_SYM(core_handle, "retro_set_environment");
+    *(void**)(&core_set_video_refresh) = DYLIB_SYM(core_handle, "retro_set_video_refresh");
+    *(void**)(&core_set_audio_sample) = DYLIB_SYM(core_handle, "retro_set_audio_sample");
+    *(void**)(&core_set_audio_sample_batch) = DYLIB_SYM(core_handle, "retro_set_audio_sample_batch");
+    *(void**)(&core_set_input_poll) = DYLIB_SYM(core_handle, "retro_set_input_poll");
+    *(void**)(&core_set_input_state) = DYLIB_SYM(core_handle, "retro_set_input_state");
+    *(void**)(&core_load_game) = DYLIB_SYM(core_handle, "retro_load_game");
+    *(void**)(&core_set_controller_port_device) = DYLIB_SYM(core_handle, "retro_set_controller_port_device");
+    *(void**)(&core_serialize_size) = DYLIB_SYM(core_handle, "retro_serialize_size");
+    *(void**)(&core_serialize) = DYLIB_SYM(core_handle, "retro_serialize");
+    *(void**)(&core_unserialize) = DYLIB_SYM(core_handle, "retro_unserialize");
 
     if (!core_init || !core_run || !core_load_game || !core_set_environment) {
         UtilityFunctions::printerr("[AmigaEmulator] Core ist unvollstaendig (retro_* Funktionen fehlen).");
-        dlclose(core_handle); core_handle = nullptr;
+        DYLIB_CLOSE(core_handle);
+        core_handle = nullptr;
         return;
     }
 
@@ -701,7 +716,7 @@ void AmigaEmulator::start_emulator(const String &disk_path) {
         UtilityFunctions::printerr("[AmigaEmulator] retro_load_game ist fehlgeschlagen. "
                                    "Liegt die Kickstart-ROM im System-Ordner?");
         if (core_deinit) core_deinit();
-        dlclose(core_handle);
+        DYLIB_CLOSE(core_handle);
         core_handle = nullptr;
     }
 }
@@ -711,7 +726,7 @@ void AmigaEmulator::stop_emulator() {
     is_running = false;
     if (core_unload_game) core_unload_game();
     if (core_deinit) core_deinit();
-    if (core_handle) dlclose(core_handle);
+    if (core_handle) DYLIB_CLOSE(core_handle);
     core_handle = nullptr;
     puae_keyboard_callback = nullptr;
     disk_ctrl_valid = false;

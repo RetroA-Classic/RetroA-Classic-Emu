@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 56 44">
+  <defs>
+    <linearGradient id="gMenu" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="40" rx="9" ry="9" fill="url(#gMenu)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- Drei Menü-Balken mit orangem Akzent -->
+  <line x1="15" y1="14" x2="41" y2="14" stroke="#a6e1fa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="15" y1="22" x2="41" y2="22" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="15" y1="30" x2="41" y2="30" stroke="#a6e1fa" stroke-width="3" stroke-linecap="round"/>
+</svg>
+

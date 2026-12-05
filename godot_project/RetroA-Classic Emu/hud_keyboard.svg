@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 56 44">
+  <defs>
+    <linearGradient id="gKbd" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="40" rx="9" ry="9" fill="url(#gKbd)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- Tastatur-Rahmen -->
+  <rect x="10" y="11" width="36" height="22" rx="4" ry="4" fill="none" stroke="#a6e1fa" stroke-width="2.2"/>
+  <!-- Tastenreihe oben -->
+  <rect x="14" y="15" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="20" y="15" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="26" y="15" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="32" y="15" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="38" y="15" width="4" height="4" rx="1" fill="#ff9f1c"/>
+  <!-- Tastenreihe unten + Leertaste -->
+  <rect x="14" y="21" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="20" y="21" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="26" y="21" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="32" y="21" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="38" y="21" width="4" height="4" rx="1" fill="#ffffff"/>
+  <rect x="18" y="27" width="20" height="3.5" rx="1.5" fill="#5bc0eb"/>
+</svg>
+

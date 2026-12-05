@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="34" viewBox="0 0 56 34">
+  <defs>
+    <linearGradient id="gToggle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="30" rx="8" ry="8" fill="url(#gToggle)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- Pfeil nach oben & unten (Ein-/Ausklappen) -->
+  <path d="M 20 14 L 28 8 L 36 14" stroke="#ff9f1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M 20 20 L 28 26 L 36 20" stroke="#a6e1fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="96" viewBox="0 0 110 96">
+  <defs>
+    <linearGradient id="bgLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <!-- Äußerer Rahmen mit abgerundeten Ecken -->
+  <rect x="3" y="3" width="104" height="90" rx="18" ry="18" fill="url(#bgLeft)" stroke="#5bc0eb" stroke-width="2.5"/>
+  <!-- Kleines Amiga-Maus-Symbol links -->
+  <rect x="18" y="24" width="28" height="48" rx="8" ry="8" fill="none" stroke="#a6e1fa" stroke-width="2.2"/>
+  <line x1="18" y1="44" x2="46" y2="44" stroke="#a6e1fa" stroke-width="2"/>
+  <line x1="32" y1="24" x2="32" y2="44" stroke="#a6e1fa" stroke-width="2"/>
+  <!-- Linke Maustaste orange hervorgehoben -->
+  <path d="M 20 32 Q 20 26 26 26 L 31 26 L 31 43 L 20 43 Z" fill="#ff9f1c"/>
+  <!-- Fettes L als echte Vektorform rechts neben der Maus -->
+  <path d="M 63 32 L 70 32 L 70 58 L 86 58 L 86 64 L 63 64 Z" fill="#0088ff"/>
+</svg>
+

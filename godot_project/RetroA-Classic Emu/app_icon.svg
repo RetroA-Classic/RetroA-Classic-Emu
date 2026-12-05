@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgDisk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15658e"/>
+      <stop offset="100%" stop-color="#07283b"/>
+    </linearGradient>
+    <linearGradient id="diskBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e81b0"/>
+      <stop offset="100%" stop-color="#0d4766"/>
+    </linearGradient>
+    <linearGradient id="metalShutter" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cdebf9"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#9ad4f5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hintergrund (Petrol-Blau) -->
+  <rect x="0" y="0" width="512" height="512" rx="108" ry="108" fill="url(#bgDisk)"/>
+  <rect x="14" y="14" width="484" height="484" rx="96" ry="96" fill="none" stroke="#5bc0eb" stroke-width="6" stroke-opacity="0.65"/>
+
+  <!-- Bodenschatten unter der Diskette -->
+  <ellipse cx="256" cy="432" rx="136" ry="16" fill="#03121b" fill-opacity="0.65"/>
+
+  <!-- 3,5-Zoll-Diskettenkörper mit abgeschrägter Ecke oben rechts -->
+  <path d="M 116 96 L 364 96 L 396 128 L 396 396 Q 396 412 380 412 L 132 412 Q 116 412 116 396 Z" fill="url(#diskBody)" stroke="#5bc0eb" stroke-width="5"/>
+
+  <!-- Metall-Schieber oben -->
+  <rect x="164" y="96" width="164" height="106" rx="6" ry="6" fill="url(#metalShutter)" stroke="#5bc0eb" stroke-width="3"/>
+  <!-- Lesefenster im Metall-Schieber -->
+  <rect x="272" y="114" width="38" height="72" rx="4" ry="4" fill="#07283b"/>
+
+  <!-- Schreibschutz-Loch unten links & rechts -->
+  <rect x="134" y="376" width="16" height="16" rx="3" ry="3" fill="#07283b" stroke="#5bc0eb" stroke-width="2"/>
+  <rect x="362" y="376" width="16" height="16" rx="3" ry="3" fill="#07283b" stroke="#5bc0eb" stroke-width="2"/>
+
+  <!-- Etikett unten -->
+  <rect x="156" y="232" width="200" height="162" rx="10" ry="10" fill="#f4f9fc" stroke="#a6e1fa" stroke-width="3"/>
+  <!-- Oranger Retro-Streifen oben auf dem Etikett -->
+  <path d="M 156 242 Q 156 232 166 232 L 346 232 Q 356 232 356 242 L 356 266 L 156 266 Z" fill="#ff9f1c"/>
+
+  <!-- Zeile 1 auf dem Etikett: "RETROA-" (als echte Vektorpfade) -->
+  <g stroke="#07283b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- R -->
+    <path d="M 172 308 L 172 284 L 183 284 Q 189 284 189 290 Q 189 296 183 296 L 172 296 M 181 296 L 189 308"/>
+    <!-- E -->
+    <path d="M 211 284 L 198 284 L 198 308 L 211 308 M 198 296 L 208 296"/>
+    <!-- T -->
+    <path d="M 219 284 L 235 284 M 227 284 L 227 308"/>
+    <!-- R -->
+    <path d="M 244 308 L 244 284 L 255 284 Q 261 284 261 290 Q 261 296 255 296 L 244 296 M 253 296 L 261 308"/>
+    <!-- O -->
+    <rect x="270" y="284" width="17" height="24" rx="8" ry="8"/>
+    <!-- A -->
+    <path d="M 296 308 L 304.5 284 L 313 308 M 298.8 301 L 310.2 301"/>
+    <!-- - -->
+    <path d="M 322 297 L 334 297"/>
+  </g>
+
+  <!-- Zeile 2 auf dem Etikett: "CLASSIC" -->
+  <g stroke="#0d4766" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- C -->
+    <path d="M 188 325 Q 176 325 176 335.5 Q 176 346 188 346"/>
+    <!-- L -->
+    <path d="M 197 325 L 197 346 L 209 346"/>
+    <!-- A -->
+    <path d="M 216 346 L 223 325 L 230 346 M 218.2 340 L 227.8 340"/>
+    <!-- S -->
+    <path d="M 250 328 Q 247 325 242 325 Q 237 325 237 329.5 Q 237 334 243.5 335.5 Q 250 337 250 341.5 Q 250 346 243 346 Q 238 346 236 343"/>
+    <!-- S -->
+    <path d="M 271 328 Q 268 325 263 325 Q 258 325 258 329.5 Q 258 334 264.5 335.5 Q 271 337 271 341.5 Q 271 346 264 346 Q 259 346 257 343"/>
+    <!-- I -->
+    <path d="M 280 325 L 280 346"/>
+    <!-- C -->
+    <path d="M 302 325 Q 290 325 290 335.5 Q 290 346 302 346"/>
+  </g>
+
+  <!-- Zeile 3 auf dem Etikett: "EMU" in kräftigem Amiga-Orange -->
+  <g stroke="#e86f00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- E -->
+    <path d="M 226 361 L 214 361 L 214 381 L 226 381 M 214 371 L 223 371"/>
+    <!-- M -->
+    <path d="M 235 381 L 235 361 L 244.5 373 L 254 361 L 254 381"/>
+    <!-- U -->
+    <path d="M 264 361 L 264 373 Q 264 381 272 381 Q 280 381 280 373 L 280 361"/>
+  </g>
+</svg>
+

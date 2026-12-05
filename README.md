@@ -1,0 +1,51 @@
+# RetroA-Classic Emu
+
+Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Basis von **Godot 4** und dem **libretro-PUAE-Core** für **Linux** und **Android**.
+
+---
+
+## Features
+
+- **Vollbild-Cover-Launcher:**
+  - Automatischer Start in die Spiele-Bibliothek ab dem zweiten Programmstart
+  - Automatische Bündelung von Mehr-Disketten-Spielen (`DF0:` bis `DF3:`)
+  - Offline-Cover-Cache und automatischer Abruf passender Box-Arts, Titelbilder und Screenshots
+  - Individuelle Hardware-Profile pro Spiel: **Auto / A500 / A600 / A1200** sowie **Kickstart 1.3 – 3.1**
+- **Touch- & Desktop-Steuerung:**
+  - Frei verschiebbares virtuelles Touch-Gamepad (automatisch aktiv unter Android)
+  - Vollständige virtuelle 75-Tasten-Amiga-Tastatur
+  - Fingerfreundliches Wisch-Scrollen und anpassbares HUD
+- **Umfangreiche Hardware-Optionen:**
+  - Unterstützung für `.adf`, `.adz`, `.dms`, `.ipf`, `.lha` (WHDLoad) und `.hdf`
+  - Konfigurierbarer Chip-, Slow-, Z2- und Z3-Fast-RAM sowie PAL/NTSC-Umschaltung
+  - Eingebauter AROS-Kickstart-Fallback für den sofortigen Start ohne Original-ROMs
+
+---
+
+## Einrichtung (Kickstart-ROMs & Spiele)
+
+Aus urheberrechtlichen Gründen enthält dieses Repository **keine Kickstart-ROMs und keine Spiele**.
+
+1. **AROS-Fallback (Sofort startklar):** Ohne eigene Kickstart-Dateien nutzt der Emulator automatisch das freie AROS-ROM.
+2. **Original-Kickstart-ROMs (Optional):** Lege deine legal erworbenen Kickstart-Dateien in das `system/`-Verzeichnis (oder nutze den ROM-Importer im Einstellungsmenü):
+   - `kick34005.A500` (Kickstart 1.3 – Amiga 500)
+   - `kick37175.A500` (Kickstart 2.04 – Amiga 500+)
+   - `kick37350.A600` (Kickstart 2.05 – Amiga 600)
+   - `kick39106.A1200` (Kickstart 3.0 – Amiga 1200)
+   - `kick40068.A1200` (Kickstart 3.1 – Amiga 1200 / WHDLoad)
+3. **Spiele-Ordner wählen:** Wähle im Launcher über **„Ordner wählen...“** dein Verzeichnis mit Amiga-Spielen aus.
+
+---
+
+## Verwendete Open-Source-Projekte & Lizenzen
+
+- **Godot Engine 4** – lizenziert unter der [MIT-Lizenz](https://godotengine.org)
+- **libretro-PUAE (UAE / WinUAE)** – lizenziert unter der **GNU General Public License v2 (GPLv2)** ([Quellcode](https://github.com))
+- **libretro-thumbnails** – Community-Cover-Datenbank ([Repository](https://github.com))
+
+---
+
+## Rechtlicher Hinweis
+
+Dieses Projekt steht in keiner Verbindung zu Cloanto, Hyperion Entertainment oder den Rechteinhabern der Marke „Amiga“. Alle genannten Marken- und Produktnamen sind Eigentum ihrer jeweiligen Inhaber.
+

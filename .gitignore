@@ -1,0 +1,68 @@
+# ==========================================
+# 1. NIEMALS HOCHLADEN: Rechtliches & Keys
+# ==========================================
+Games/
+kick/
+Kickstarts/
+*.rom
+*.ROM
+*.adf
+*.ADF
+*.adz
+*.ADZ
+*.dms
+*.DMS
+*.ipf
+*.IPF
+*.lha
+*.LHA
+*.hdf
+*.HDF
+*.sav
+*.state*
+
+# Android Signaturschlüssel & Export-Pfade
+*.keystore
+*.jks
+*.apk
+*.aab
+export_presets.cfg
+
+# ==========================================
+# 2. Externe Repos & C++-Build-Artefakte
+# ==========================================
+godot-cpp/
+libretro-uae/
+*.o
+*.os
+*.bak
+.sconsign.dblite
+
+# ==========================================
+# 3. Godot 4 Cache & lokale Nutzerdaten
+# ==========================================
+.godot/
+*.import.tmp
+covers/
+Covers/
+settings.cfg
+
+# ==========================================
+# 4. Alte Backup- und Arbeitsreste im Root
+# ==========================================
+Bakup_src/
+icons_alt/
+common-overlays/
+gamepad_overlay/
+keyboard_overlay/
+CLAUDE.md
+/main.gd
+
+# ==========================================
+# 5. Betriebssystem-Dateien
+# ==========================================
+.DS_Store
+Thumbs.db
+*~
+
+godot_project/android/

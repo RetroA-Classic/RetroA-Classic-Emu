@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://tn5p52fn5iq3"]
+
+[ext_resource type="Script" uid="uid://2602bhpfftjc" path="res://virtual_gamepad.gd" id="1_wycc4"]
+[ext_resource type="Texture2D" uid="uid://lkax7tjht4dg" path="res://RetroA-Classic Emu/dpad_up.svg" id="2_clhur"]
+[ext_resource type="Texture2D" uid="uid://6mtrd0tdhtyr" path="res://RetroA-Classic Emu/dpad_down.svg" id="3_1j5yp"]
+[ext_resource type="Texture2D" uid="uid://cjewu0xe7j0gr" path="res://RetroA-Classic Emu/dpad_left.svg" id="4_jiked"]
+[ext_resource type="Texture2D" uid="uid://cpaof30psb6e7" path="res://RetroA-Classic Emu/dpad_right.svg" id="5_ekgnt"]
+[ext_resource type="Texture2D" uid="uid://bovaclsp0r3l6" path="res://RetroA-Classic Emu/fire_a.svg" id="6_id4ov"]
+[ext_resource type="Texture2D" uid="uid://bt1yfg7fabwka" path="res://RetroA-Classic Emu/fire_b.svg" id="7_vo6m8"]
+[ext_resource type="Texture2D" uid="uid://cpvx8b0m5ufpe" path="res://RetroA-Classic Emu/pad_close.svg" id="8_ifmwb"]
+[ext_resource type="Texture2D" uid="uid://b881tgkfdhpa4" path="res://RetroA-Classic Emu/icon_stick_toggle.svg" id="9_1j5yp"]
+
+[node name="VirtualGamepad" type="CanvasLayer" unique_id=1653336603]
+layer = 2
+script = ExtResource("1_wycc4")
+
+[node name="GamepadRoot" type="Control" parent="." unique_id=908169934]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DpadAnchor" type="Control" parent="." unique_id=1615896091]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnUp" type="TouchScreenButton" parent="DpadAnchor" unique_id=1333884111]
+position = Vector2(101, -131)
+texture_normal = ExtResource("2_clhur")
+passby_press = true
+
+[node name="BtnDown" type="TouchScreenButton" parent="DpadAnchor" unique_id=61719725]
+position = Vector2(100, -39)
+texture_normal = ExtResource("3_1j5yp")
+passby_press = true
+
+[node name="BtnLeft" type="TouchScreenButton" parent="DpadAnchor" unique_id=1685397471]
+position = Vector2(28, -85)
+texture_normal = ExtResource("4_jiked")
+passby_press = true
+
+[node name="BtnRight" type="TouchScreenButton" parent="DpadAnchor" unique_id=901415615]
+position = Vector2(173, -83)
+texture_normal = ExtResource("5_ekgnt")
+passby_press = true
+
+[node name="FireAnchor" type="Control" parent="." unique_id=1581411926]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnFireA" type="TouchScreenButton" parent="FireAnchor" unique_id=1953731085]
+position = Vector2(-49, -108)
+texture_normal = ExtResource("6_id4ov")
+
+[node name="BtnFireB" type="TouchScreenButton" parent="FireAnchor" unique_id=1682385466]
+position = Vector2(-142, -58)
+texture_normal = ExtResource("7_vo6m8")
+
+[node name="CloseAnchor" type="Control" parent="." unique_id=567415640]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BtnClose" type="TouchScreenButton" parent="CloseAnchor" unique_id=1192355181]
+position = Vector2(-81, 80)
+texture_normal = ExtResource("8_ifmwb")
+
+[node name="BtnStickToggle" type="TouchScreenButton" parent="CloseAnchor" unique_id=1784394739]
+position = Vector2(-33, 131)
+texture_normal = ExtResource("9_1j5yp")

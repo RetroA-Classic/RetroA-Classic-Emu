@@ -1,0 +1,9 @@
+<svg xmlns="http://w3.org" viewBox="0 0 28 44" width="28" height="44">
+  <!-- Äußerer eckiger Schieberegler-Körper in Weiß -->
+  <rect x="2" y="2" width="24" height="40" rx="5" fill="#38bdf8"/>
+  <!-- Drei feine dunkle Griff-Linien in der Mitte -->
+  <line x1="9" y1="13" x2="9" y2="31" stroke="#0d4766" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="14" y1="13" x2="14" y2="31" stroke="#0d4766" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="19" y1="13" x2="19" y2="31" stroke="#0d4766" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+

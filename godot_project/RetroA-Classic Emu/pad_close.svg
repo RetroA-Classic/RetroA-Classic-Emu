@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="38" viewBox="0 0 116 38">
+  <defs>
+    <linearGradient id="gExit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="112" height="34" rx="10" ry="10" fill="url(#gExit)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- "PAD EXIT" als echte Vektorlinien -->
+  <g stroke="#0088ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- P -->
+    <path d="M 13 25 L 13 13 L 18.5 13 Q 21.5 13 21.5 16.5 Q 21.5 20 18.5 20 L 13 20"/>
+    <!-- A -->
+    <path d="M 25 25 L 29.2 13 L 33.4 25 M 26.4 21.5 L 32 21.5"/>
+    <!-- D -->
+    <path d="M 37.5 13 L 37.5 25 L 41.8 25 Q 45.8 25 45.8 19 Q 45.8 13 41.8 13 Z"/>
+    
+    <!-- E -->
+    <path d="M 64 13 L 56.5 13 L 56.5 25 L 64 25 M 56.5 19 L 62.5 19"/>
+    <!-- X -->
+    <path d="M 68.5 13 L 76.5 25 M 76.5 13 L 68.5 25"/>
+    <!-- I -->
+    <path d="M 82 13 L 82 25"/>
+    <!-- T -->
+    <path d="M 87.5 13 L 97.5 13 M 92.5 13 L 92.5 25"/>
+  </g>
+</svg>
+

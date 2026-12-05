@@ -1,0 +1,1052 @@
+[gd_scene format=3 uid="uid://b1234568aaabc"]
+
+[ext_resource type="Script" uid="uid://vkepywv74c7h" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dihfluu1mhcmo" path="res://virtual_keyboard.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://d2q6hdeb2544o" path="res://RetroA-Classic Emu/icons/gpu-icon_weis.svg" id="3_2cqfq"]
+[ext_resource type="Theme" uid="uid://0mtp305mo81e" path="res://amiga_ui_theme.tres" id="3_d13ii"]
+[ext_resource type="PackedScene" uid="uid://tn5p52fn5iq3" path="res://virtual_gamepad.tscn" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://pywi8aljn3cy" path="res://RetroA-Classic Emu/icons/ram-memory-icon_weis.svg" id="4_yaehf"]
+[ext_resource type="Texture2D" uid="uid://cgwqhraysnk0h" path="res://RetroA-Classic Emu/icons/microchip-icon_weis.svg" id="5_074og"]
+[ext_resource type="Texture2D" uid="uid://8hyr7y7lxc8c" path="res://RetroA-Classic Emu/icons/virtual-machine-icon_weis.svg" id="6_cegan"]
+[ext_resource type="Texture2D" uid="uid://c4apn14sp3i67" path="res://RetroA-Classic Emu/icons/speaker-sound-icon_weis.svg" id="7_82xsv"]
+[ext_resource type="Texture2D" uid="uid://dmi6qlekvwlnm" path="res://RetroA-Classic Emu/icon_menu_touch.svg" id="9_kq58d"]
+[ext_resource type="Texture2D" uid="uid://by3csako2hg1u" path="res://RetroA-Classic Emu/icons/save-icon_weis.svg" id="10_d13ii"]
+[ext_resource type="Texture2D" uid="uid://xfeq4scib5b7" path="res://RetroA-Classic Emu/icon_menu_games.svg" id="10_seu75"]
+[ext_resource type="Texture2D" uid="uid://dh0uieg6c2pw7" path="res://RetroA-Classic Emu/icons/hdd-icon_weis.svg" id="11_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://do6lg6fhbt86u" path="res://RetroA-Classic Emu/icons/exit-button-icon_weis.svg" id="12_0odxb"]
+[ext_resource type="Texture2D" uid="uid://cxbkst8vw37k4" path="res://RetroA-Classic Emu/icons/play-rectangle-icon_weis.svg" id="12_074og"]
+[ext_resource type="Texture2D" uid="uid://b5qftqsquj6jb" path="res://RetroA-Classic Emu/icons/forward-restore-icon_weis.svg" id="13_cegan"]
+[ext_resource type="Texture2D" uid="uid://dbhssqo4xyrj5" path="res://RetroA-Classic Emu/icons/slider_grabber_weis.svg" id="15_cegan"]
+[ext_resource type="Texture2D" uid="uid://powpgtapmr17" path="res://RetroA-Classic Emu/icons/slider_grabber_blau.svg" id="16_82xsv"]
+[ext_resource type="Texture2D" uid="uid://dlurr58wgmxm6" path="res://RetroA-Classic Emu/icons/slider_grabber_disabled.svg" id="17_getpj"]
+[ext_resource type="Texture2D" uid="uid://di4108k2uprd4" path="res://RetroA-Classic Emu/icons/slider_tick.svg" id="18_ryguw"]
+[ext_resource type="Texture2D" uid="uid://cj5d7ifjg12wj" path="res://RetroA-Classic Emu/icon_launcher.svg" id="21_kq58d"]
+[ext_resource type="Texture2D" uid="uid://cijmhfetqg65t" path="res://RetroA-Classic Emu/hud_toggle.svg" id="21_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://dwwxb3ut3783s" path="res://RetroA-Classic Emu/hud_menu.svg" id="21_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://bbac6nbmef4q1" path="res://RetroA-Classic Emu/hud_keyboard.svg" id="22_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://dxb7asxokfxsf" path="res://RetroA-Classic Emu/hud_gamepad.svg" id="23_kq58d"]
+[ext_resource type="Texture2D" uid="uid://c18pi327cw22r" path="res://RetroA-Classic Emu/hud_mouse.svg" id="24_seu75"]
+[ext_resource type="Texture2D" uid="uid://beyosmyhmisva" path="res://RetroA-Classic Emu/mouse_btn_right.svg" id="25_lswn8"]
+[ext_resource type="Texture2D" uid="uid://svqy60vxd21u" path="res://RetroA-Classic Emu/load_icon.svg" id="25_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://dfq18lkqcsg2t" path="res://RetroA-Classic Emu/mouse_btn_left.svg" id="26_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://cj3um8andh6eo" path="res://RetroA-Classic Emu/save_icon.svg" id="26_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://baxl8ya5snovw" path="res://RetroA-Classic Emu/icon_exit.svg" id="31_seu75"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yvsb"]
+bg_color = Color(0, 0.5058824, 0.7176471, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.05882353, 0.2627451, 0.34509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d13ii"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0odxb"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryguw"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_ryguw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6jrf"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1u8w0"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lswn8"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbrqc"]
+content_margin_top = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03529412, 0.19607843, 0.2784314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11764706, 0.41960785, 0.54901963, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_0yvsb"]
+buffer_length = 0.15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j01n1"]
+bg_color = Color(0.03529412, 0.20392157, 0.29411766, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.09025163, 0.35192737, 0.45524687, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Main" type="Node2D" unique_id=82485453]
+script = ExtResource("1_0xm2m")
+
+[node name="AmigaEmulator" type="AmigaEmulator" parent="." unique_id=847049446]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1172580659]
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 1277.0
+offset_bottom = 734.0
+expand_mode = 1
+stretch_mode = 3
+
+[node name="VirtualKeyboard" parent="." unique_id=615131506 instance=ExtResource("2_0xm2m")]
+visible = false
+
+[node name="SettingsCanvas" type="CanvasLayer" parent="." unique_id=66699369]
+layer = 15
+offset = Vector2(20, 0)
+transform = Transform2D(1, 0, 0, 1, 20, 0)
+
+[node name="MenuPanel" type="Panel" parent="SettingsCanvas" unique_id=514026796]
+custom_minimum_size = Vector2(1200, 650)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -650.0
+offset_right = 600.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0yvsb")
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsCanvas/MenuPanel" unique_id=1950706298]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="MainSplit" type="HBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer" unique_id=1637884611]
+layout_mode = 2
+theme = ExtResource("3_d13ii")
+theme_override_constants/separation = 15
+
+[node name="Sidebar" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit" unique_id=2050830321]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="BtnTabCPU" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1661000274]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CPU / Model     "
+icon = ExtResource("3_2cqfq")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnTabRAM" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=9964493]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "RAM / Speicher    
+"
+icon = ExtResource("4_yaehf")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnTabBIOS" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1988400976]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "BIOS / Kickstart
+"
+icon = ExtResource("5_074og")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnTabDisplay" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=460039330]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Display / Video     
+"
+icon = ExtResource("6_cegan")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnLautstärke" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1954965551]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Lautstärke"
+icon = ExtResource("7_82xsv")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnToggleGamepad" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=384537818]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Touch & Tastatur
+"
+icon = ExtResource("9_kq58d")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnTabGames" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=782646450]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Spiele / Cover"
+icon = ExtResource("10_seu75")
+icon_alignment = 2
+
+[node name="Control" type="Control" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1516318592]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnTabFloppy" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=439150543]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Floppy / Laufwerk
+"
+icon = ExtResource("10_d13ii")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnHDD_WHDLoad" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1011071655]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "HDD_WHDLoad"
+icon = ExtResource("11_1u8w0")
+icon_alignment = 2
+expand_icon = true
+
+[node name="Control2" type="Control" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1530427416]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnStart" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=539141442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Start
+"
+icon = ExtResource("12_074og")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnReset" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=874434147]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Restart"
+icon = ExtResource("13_cegan")
+icon_alignment = 2
+expand_icon = true
+
+[node name="BtnQuit" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar" unique_id=1830400267]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "       Exit"
+icon = ExtResource("12_0odxb")
+icon_alignment = 2
+expand_icon = true
+
+[node name="TabContainer" type="TabContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit" unique_id=1960764255]
+layout_mode = 2
+size_flags_horizontal = 3
+current_tab = 1
+tabs_visible = false
+tab_0/title = "CPU / Model"
+tab_1/title = "BIOS / Model"
+tab_2/title = "RAM / Speicher"
+tab_5/title = "Floppy / Laufwerk"
+
+[node name="PageCPU" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=293571418]
+visible = false
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 0
+metadata/_tab_name = "CPU / Model"
+
+[node name="OptionButton" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageCPU" unique_id=566743615]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Amiga 500 512 KB Chip-RAM OCS "
+popup/item_0/id = 0
+popup/item_1/text = "Amiga 500 Plus 1 MB Chip-RAM ECS"
+popup/item_1/id = 1
+popup/item_2/text = "Amiga 600 1 MB Chip-RAM ECS"
+popup/item_2/id = 2
+popup/item_3/text = "Amiga 1200 2 MB Chip-RAM AGA"
+popup/item_3/id = 3
+
+[node name="Label" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageCPU" unique_id=672358931]
+layout_mode = 2
+text = "CPU-Geschwindigkeit (Turbo)"
+
+[node name="OptCPUSpeed" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageCPU" unique_id=553186477]
+layout_mode = 2
+item_count = 5
+popup/item_0/text = "Standard (Auto)"
+popup/item_0/id = 0
+popup/item_1/text = "1x (Original-Takt)"
+popup/item_1/id = 1
+popup/item_2/text = "2x (Turbo)"
+popup/item_2/id = 2
+popup/item_3/text = "4x (Schnell - für 3D)"
+popup/item_3/id = 3
+popup/item_4/text = "8x (Maximum)"
+popup/item_4/id = 4
+
+[node name="PageBIOS" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=292111784]
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 1
+metadata/_tab_name = "BIOS / Model"
+
+[node name="OptionButton" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageBIOS" unique_id=822577375]
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "Kickstart 1.3 (A500)"
+popup/item_0/id = 0
+popup/item_1/text = "Kickstart 2.04 (A500+)"
+popup/item_1/id = 1
+popup/item_2/text = "Kickstart 2.05 (A600)"
+popup/item_2/id = 2
+popup/item_3/text = "Kickstart 3.0 (A1200)"
+popup/item_3/id = 3
+popup/item_4/text = "Kickstart 3.1 (A1200 / A600)"
+popup/item_4/id = 4
+
+[node name="BtnAddKickrom" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageBIOS" unique_id=1981216415]
+layout_mode = 2
+text = "Kickstart-ROM hinzufügen..."
+
+[node name="PageRAM" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=1352406699]
+visible = false
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+metadata/_tab_index = 2
+metadata/_tab_name = "RAM / Speicher"
+
+[node name="Label" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=996119010]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Chip-RAM"
+
+[node name="SliderChipRAM" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=584120738]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_d13ii")
+max_value = 4.0
+tick_count = 5
+
+[node name="Label2" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=873878973]
+layout_mode = 2
+text = "Slow-RAM"
+
+[node name="SliderSlowRAM" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=1520460234]
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_7mycd")
+max_value = 6.0
+tick_count = 7
+
+[node name="Label3" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=1133181740]
+layout_mode = 2
+text = "Z2 Fast-RAM"
+
+[node name="SliderZ2FastRAM" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=1696131020]
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_272bh")
+max_value = 3.0
+tick_count = 4
+
+[node name="Label4" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=548309239]
+layout_mode = 2
+text = "Z3 Fast-RAM"
+
+[node name="SliderZ3FastRAM" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageRAM" unique_id=1369392307]
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_0odxb")
+max_value = 3.0
+tick_count = 4
+
+[node name="PageDisplay" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=2135194660]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 3
+
+[node name="OptionPAL_NTSC" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageDisplay" unique_id=601338665]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "PAL (50 Hz)"
+popup/item_0/id = 0
+popup/item_1/text = "NTSC (60 Hz)"
+popup/item_1/id = 1
+
+[node name="OptionFilter_Skalierung" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageDisplay" unique_id=906883246]
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "Filter"
+popup/item_0/id = 0
+popup/item_1/text = "Skalierung"
+popup/item_1/id = 1
+
+[node name="Label" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageDisplay" unique_id=2019821959]
+layout_mode = 2
+text = "Overscan-Regler"
+
+[node name="SliderOverscan" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageDisplay" unique_id=1233103800]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ryguw")
+max_value = 3.0
+tick_count = 4
+
+[node name="Label2" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageDisplay" unique_id=802913706]
+layout_mode = 2
+text = "Bild-Zuschnitt (Auto-Zoom)"
+
+[node name="OptCrop" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageDisplay" unique_id=2075412719]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Aus (Komplettes Bild)"
+popup/item_0/id = 0
+popup/item_1/text = "Automatisch (Schwarze Ränder entfernen)"
+popup/item_1/id = 1
+popup/item_2/text = "Maximal (Stark zoomen)"
+popup/item_2/id = 2
+
+[node name="PageHDD_WHDLoad" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=1797246333]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="ChkWHDLoad" type="CheckBox" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageHDD_WHDLoad" unique_id=1577173457]
+layout_mode = 2
+button_pressed = true
+text = "WHDLoad für .lha / .hdf aktivieren"
+
+[node name="ChkWHDButtonWait" type="CheckBox" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageHDD_WHDLoad" unique_id=164326627]
+layout_mode = 2
+button_pressed = true
+text = "WHDLoad ButtonWait (Intros nicht überspringen)"
+
+[node name="LblHDD" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageHDD_WHDLoad" unique_id=570377523]
+layout_mode = 2
+text = "Festplatte / WHDLoad: [Leer]"
+
+[node name="BtnLoadHDD" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageHDD_WHDLoad" unique_id=205550624]
+layout_mode = 2
+text = "WHDLoad (.lha) oder Festplatte (.hdf) wählen..."
+
+[node name="PageFloppy" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=735687305]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_ryguw")
+theme_override_constants/separation = 3
+metadata/_tab_index = 5
+metadata/_tab_name = "Floppy / Laufwerk"
+
+[node name="FloppySpeedRow" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=849263947]
+layout_mode = 2
+
+[node name="FloppySpeed" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy/FloppySpeedRow" unique_id=1622152934]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "Floppy Speed"
+
+[node name="SpeedSlider" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy/FloppySpeedRow" unique_id=1022566117]
+layout_mode = 2
+theme_override_constants/tick_offset = 3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_a6jrf")
+max_value = 4.0
+tick_count = 5
+
+[node name="SpeedLabel" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy/FloppySpeedRow" unique_id=1434660033]
+layout_mode = 2
+text = "100% (Original)"
+
+[node name="LblDF0" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=339468190]
+layout_mode = 2
+text = "Laufwerk 1: [Leer]"
+
+[node name="Laufwerk_DF0" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1977446265]
+layout_mode = 2
+text = "Laufwerk DF0:"
+
+[node name="LblDF1" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1847565551]
+layout_mode = 2
+text = "Laufwerk 2: [Leer]"
+
+[node name="Laufwerk_DF1" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1624014761]
+layout_mode = 2
+text = "Disk 2 wählen..."
+
+[node name="LblDF2" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=277810576]
+layout_mode = 2
+text = "Laufwerk 3: [Leer]"
+
+[node name="Laufwerk_DF2" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=830869823]
+layout_mode = 2
+text = "Disk 3 wählen..."
+
+[node name="LblDF3" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1973046536]
+layout_mode = 2
+text = "Laufwerk 4: [Leer]"
+
+[node name="Laufwerk_DF3" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=649657358]
+layout_mode = 2
+text = "Disk 4 wählen..."
+
+[node name="BtnSwapDisk" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1335232743]
+layout_mode = 2
+text = " Diskette wechseln"
+
+[node name="BtnEjectDisk" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=2106704468]
+layout_mode = 2
+text = "Diskette auswerfen (Eject)"
+
+[node name="FileDialog" type="FileDialog" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1423908665]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+theme = ExtResource("3_d13ii")
+file_mode = 0
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.adf ; Amiga Disk", "*.lha", "*.hdf", "*.zip")
+
+[node name="Control" type="Control" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1225876872]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="OptStatusbar" type="OptionButton" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageFloppy" unique_id=1305007900]
+layout_mode = 2
+selected = 1
+item_count = 3
+popup/item_0/text = "LED-Leiste: Aus"
+popup/item_0/id = 0
+popup/item_1/text = "LED-Leiste: Unten"
+popup/item_1/id = 1
+popup/item_2/text = "LED-Leiste: Oben"
+popup/item_2/id = 2
+
+[node name="PageLautstärke" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=2109932052]
+visible = false
+layout_mode = 2
+theme = ExtResource("3_d13ii")
+metadata/_tab_index = 6
+
+[node name="LblVolume" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageLautstärke" unique_id=562201801]
+layout_mode = 2
+text = "Lautstärke"
+
+[node name="SliderVolume" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageLautstärke" unique_id=256664502]
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_1u8w0")
+value = 100.0
+
+[node name="LblFloppyVolume" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageLautstärke" unique_id=905392810]
+layout_mode = 2
+text = "Laufwerk-Klackern: 100%"
+
+[node name="SliderFloppyVolume" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageLautstärke" unique_id=627494474]
+layout_mode = 2
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_lswn8")
+step = 5.0
+value = 100.0
+
+[node name="LblAudioSync" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageLautstärke" unique_id=377255171]
+layout_mode = 2
+text = "Audio-Puffer: 180 ms (Tablet Mittel)"
+
+[node name="SliderAudioSync" type="HSlider" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageLautstärke" unique_id=319176527]
+layout_mode = 2
+theme = ExtResource("3_d13ii")
+theme_override_constants/tick_offset = -3
+theme_override_icons/grabber = ExtResource("15_cegan")
+theme_override_icons/grabber_highlight = ExtResource("16_82xsv")
+theme_override_icons/grabber_disabled = ExtResource("17_getpj")
+theme_override_icons/tick = ExtResource("18_ryguw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_lbrqc")
+max_value = 6.0
+value = 3.0
+
+[node name="PageToggleGamepad" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=1147700527]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 7
+
+[node name="TouchGamepad" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageToggleGamepad" unique_id=924021112]
+layout_mode = 2
+text = "Touch-Knöpfe Ein
+
+"
+
+[node name="BtnEditTouchLayout" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageToggleGamepad" unique_id=368497818]
+layout_mode = 2
+text = "Touch-Knöpfe verschieben...
+"
+
+[node name="BtnTouchKeyboard" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageToggleGamepad" unique_id=1623034771]
+layout_mode = 2
+text = "Virtuelle Tastatur"
+
+[node name="PageGames" type="VBoxContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer" unique_id=697090045]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 8
+
+[node name="BtnSelectGamesDir" type="Button" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageGames" unique_id=717253430]
+layout_mode = 2
+text = "Game Verzeichnis Öffnen
+"
+
+[node name="LblGamesDir" type="Label" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageGames" unique_id=189174714]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "
+"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageGames" unique_id=1689125335]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GamesGrid" type="GridContainer" parent="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/TabContainer/PageGames/ScrollContainer" unique_id=200789954]
+layout_mode = 2
+columns = 5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SettingsCanvas/MenuPanel" unique_id=1575820365]
+stream = SubResource("AudioStreamGenerator_0yvsb")
+playback_type = 1
+
+[node name="RestartDialog" type="ConfirmationDialog" parent="SettingsCanvas" unique_id=592150579]
+oversampling_override = 1.0
+title = "Emulator läuft bereits"
+position = Vector2i(0, 36)
+size = Vector2i(605, 100)
+ok_button_text = "Neu starten"
+dialog_text = "Soll der Amiga neu gestartet werden oder möchtest du direkt weiterspielen?"
+cancel_button_text = "Nur zurück ins Spiel"
+
+[node name="VirtualGamepad" parent="." unique_id=1653336603 instance=ExtResource("3_h2yge")]
+layer = 20
+visible = false
+
+[node name="QuickHudCanvas" type="CanvasLayer" parent="." unique_id=109755369]
+layer = 3
+offset = Vector2(0, 100)
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 100)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuickHudCanvas" unique_id=728174448]
+anchors_preset = -1
+anchor_right = 0.0828125
+anchor_bottom = 0.6958904
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 7
+metadata/_edit_use_anchors_ = true
+
+[node name="HudBtnLauncher" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=359397615]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Launcher"
+icon = ExtResource("21_kq58d")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnMenu" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=1063896813]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Menü"
+icon = ExtResource("21_xuqvo")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnKeyboard" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=1028911257]
+custom_minimum_size = Vector2(100, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Tastatur"
+icon = ExtResource("22_qsp4k")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnGamepad" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=703761353]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "J2"
+icon = ExtResource("23_kq58d")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnJoyPort" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=122058809]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "J1 "
+icon = ExtResource("23_kq58d")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnMouse" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=189199681]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 2
+focus_mode = 0
+text = "Maus"
+icon = ExtResource("24_seu75")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnLoad" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=556790428]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+text = "Load"
+icon = ExtResource("25_xuqvo")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HudBtnSave" type="Button" parent="QuickHudCanvas/VBoxContainer" unique_id=379921020]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+text = "Save"
+icon = ExtResource("26_qsp4k")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MouseButtonsCanvas" type="CanvasLayer" parent="." unique_id=1155253432]
+layer = 8
+visible = false
+
+[node name="TouchBtnMouseRight" type="TouchScreenButton" parent="MouseButtonsCanvas" unique_id=234322405]
+modulate = Color(1, 1, 1, 0.74509805)
+position = Vector2(101, 650)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("25_lswn8")
+
+[node name="TouchBtnMouseLeft" type="TouchScreenButton" parent="MouseButtonsCanvas" unique_id=1062257043]
+modulate = Color(1, 1, 1, 0.74509805)
+position = Vector2(4, 651)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("26_a6jrf")
+
+[node name="TouchEditBanner" type="CanvasLayer" parent="." unique_id=1868289292]
+layer = 20
+visible = false
+
+[node name="TouchEditBanner" type="PanelContainer" parent="TouchEditBanner" unique_id=1188348501]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -413.0
+offset_right = 413.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme = ExtResource("3_d13ii")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TouchEditBanner/TouchEditBanner" unique_id=508806560]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("3_d13ii")
+alignment = 1
+
+[node name="Label" type="Label" parent="TouchEditBanner/TouchEditBanner/HBoxContainer" unique_id=1200498936]
+layout_mode = 2
+theme = ExtResource("3_d13ii")
+theme_override_font_sizes/font_size = 26
+text = "Touch-Knöpfe verschieben"
+
+[node name="BtnTouchReset" type="Button" parent="TouchEditBanner/TouchEditBanner/HBoxContainer" unique_id=1340684886]
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+text = "Standard"
+
+[node name="BtnTouchDone" type="Button" parent="TouchEditBanner/TouchEditBanner/HBoxContainer" unique_id=1892921073]
+layout_mode = 2
+theme = ExtResource("3_d13ii")
+theme_override_font_sizes/font_size = 32
+text = "Fertig & Speichern"
+
+[node name="LauncherCanvas" type="CanvasLayer" parent="." unique_id=1058480904]
+layer = 18
+visible = false
+
+[node name="LauncherPanel" type="PanelContainer" parent="LauncherCanvas" unique_id=682903979]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_d13ii")
+theme_override_styles/panel = SubResource("StyleBoxFlat_j01n1")
+
+[node name="MarginContainer" type="MarginContainer" parent="LauncherCanvas/LauncherPanel" unique_id=1149736836]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LauncherCanvas/LauncherPanel/MarginContainer" unique_id=1504099302]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer" unique_id=1018531520]
+layout_mode = 2
+
+[node name="LauncherSearchEdit" type="LineEdit" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/TopBar" unique_id=51540090]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Spiel suchen..."
+
+[node name="Label" type="Label" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1272183]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Amiga Spiele-Launcher"
+
+[node name="BtnLauncherDir" type="Button" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/TopBar" unique_id=51313036]
+layout_mode = 2
+text = "Ordner wählen..."
+
+[node name="BtnLauncherToSettings" type="Button" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1900005498]
+layout_mode = 2
+text = "Einstellungen"
+
+[node name="BtnLauncherClose" type="Button" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/TopBar" unique_id=915262108]
+layout_mode = 2
+text = "Schließen"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer" unique_id=1031678731]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+scroll_deadzone = 18
+
+[node name="GridMargin" type="MarginContainer" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1541246211]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 4
+
+[node name="LauncherGrid" type="GridContainer" parent="LauncherCanvas/LauncherPanel/MarginContainer/VBoxContainer/ScrollContainer/GridMargin" unique_id=203965979]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="Ein_Aus_Exit_Canvas" type="CanvasLayer" parent="." unique_id=1569427400]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Ein_Aus_Exit_Canvas" unique_id=345562555]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ein_Aus_Exit_Canvas/VBoxContainer" unique_id=1397881128]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="BtnHudToggle" type="Button" parent="Ein_Aus_Exit_Canvas/VBoxContainer/HBoxContainer" unique_id=938666414]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+text = "Ein/Aus"
+icon = ExtResource("21_qsp4k")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Control" type="Control" parent="Ein_Aus_Exit_Canvas/VBoxContainer/HBoxContainer" unique_id=1944122602]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HudBtnExit" type="Button" parent="Ein_Aus_Exit_Canvas/VBoxContainer/HBoxContainer" unique_id=290047865]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Exit"
+icon = ExtResource("31_seu75")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[connection signal="pressed" from="SettingsCanvas/MenuPanel/MarginContainer/MainSplit/Sidebar/BtnReset" to="." method="_on_btn_reset_pressed"]
+[connection signal="pressed" from="MouseButtonsCanvas/TouchBtnMouseRight" to="." method="_on_touch_btn_mouse_right_pressed"]
+[connection signal="released" from="MouseButtonsCanvas/TouchBtnMouseRight" to="." method="_on_touch_btn_mouse_right_released"]
+[connection signal="pressed" from="MouseButtonsCanvas/TouchBtnMouseLeft" to="." method="_on_touch_btn_mouse_left_pressed"]
+[connection signal="released" from="MouseButtonsCanvas/TouchBtnMouseLeft" to="." method="_on_touch_btn_mouse_left_released"]

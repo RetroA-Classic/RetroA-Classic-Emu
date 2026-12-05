@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 56 44">
+  <defs>
+    <linearGradient id="gPad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="40" rx="9" ry="9" fill="url(#gPad)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- Joystick-Basis -->
+  <rect x="14" y="26" width="28" height="9" rx="3" ry="3" fill="#07283b" stroke="#a6e1fa" stroke-width="2"/>
+  <!-- Oranger Feuerknopf links auf der Basis -->
+  <circle cx="19" cy="24" r="3" fill="#ff9f1c"/>
+  <!-- Stick + rote/orange Kugel -->
+  <line x1="29" y1="26" x2="29" y2="16" stroke="#cdebf9" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="29" cy="13" r="5.5" fill="#ff9f1c" stroke="#ffffff" stroke-width="1.2"/>
+</svg>
+

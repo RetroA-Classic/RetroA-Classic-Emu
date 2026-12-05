@@ -1,0 +1,22 @@
+<svg xmlns="http://w3.org" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gStickTog" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <!-- Einheitlicher runder Touch-Button-Hintergrund -->
+  <circle cx="32" cy="32" r="29" fill="url(#gStickTog)" stroke="#5bc0eb" stroke-width="2.5"/>
+
+  <!-- Kleines Steuerkreuz oben links -->
+  <path d="M21 15 v12 M15 21 h12" stroke="#a6e1fa" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Umschalt-Pfeil (Diagonal) -->
+  <path d="M35 17 h6 v6 M23 47 h-6 v-6" fill="none" stroke="#5bc0eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Kleiner Competition-Pro-Joystick unten rechts -->
+  <rect x="33" y="44" width="16" height="6" rx="2" fill="#07283b" stroke="#a6e1fa" stroke-width="1.8"/>
+  <line x1="41" y1="44" x2="41" y2="36" stroke="#cdebf9" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="41" cy="33" r="4.5" fill="#ff9f1c" stroke="#ffffff" stroke-width="1.2"/>
+</svg>
+

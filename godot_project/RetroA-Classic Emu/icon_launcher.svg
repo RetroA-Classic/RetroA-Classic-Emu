@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 56 44">
+  <defs>
+    <linearGradient id="gLauncher" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <!-- Einheitlicher HUD-Kachel-Hintergrund -->
+  <rect x="2" y="2" width="52" height="40" rx="9" ry="9" fill="url(#gLauncher)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- 2x2 Spiele-Cover-Raster -->
+  <rect x="13" y="9" width="13" height="11" rx="2.5" fill="#07283b" stroke="#a6e1fa" stroke-width="1.8"/>
+  <rect x="30" y="9" width="13" height="11" rx="2.5" fill="#07283b" stroke="#a6e1fa" stroke-width="1.8"/>
+  <rect x="13" y="24" width="13" height="11" rx="2.5" fill="#07283b" stroke="#a6e1fa" stroke-width="1.8"/>
+  <!-- Aktive Spiele-Kachel unten rechts mit orangenem Play-Symbol -->
+  <rect x="30" y="24" width="13" height="11" rx="2.5" fill="#07283b" stroke="#ff9f1c" stroke-width="1.8"/>
+  <polygon points="35,27 35,32 39.5,29.5" fill="#ff9f1c"/>
+</svg>
+

@@ -1,0 +1,11 @@
+<svg xmlns="http://w3.org" viewBox="0 0 36 48" width="36" height="48">
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Klassisches Amiga-Mausgehäuse (eckig-abgerundet) -->
+    <rect x="6" y="4" width="24" height="40" rx="6"/>
+    <!-- Trennlinie unter den beiden Maustasten -->
+    <line x1="6" y1="19" x2="30" y2="19"/>
+    <!-- Mitteltrennung zwischen linker und rechter Maustaste -->
+    <line x1="18" y1="4" x2="18" y2="19"/>
+  </g>
+</svg>
+

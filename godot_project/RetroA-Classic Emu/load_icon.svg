@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 56 44">
+  <defs>
+    <linearGradient id="gLoad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15658e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09344b" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="40" rx="9" ry="9" fill="url(#gLoad)" stroke="#5bc0eb" stroke-width="2"/>
+  <!-- Kleine Diskette links -->
+  <path d="M 10 10 L 26 10 L 30 14 L 30 34 L 10 34 Z" fill="none" stroke="#a6e1fa" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="14" y="10" width="10" height="7" fill="#a6e1fa"/>
+  <rect x="14" y="23" width="12" height="11" fill="#f4f9fc"/>
+  <!-- Eisblauer Pfeil nach oben (Laden) -->
+  <path d="M 41 27 L 41 13 M 35 18 L 41 12 L 47 18" stroke="#5bc0eb" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="35" y1="32" x2="47" y2="32" stroke="#5bc0eb" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
+

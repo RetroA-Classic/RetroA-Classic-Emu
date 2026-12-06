@@ -1772,7 +1772,7 @@ func _create_game_card(file_name: String, disk_paths: Array[String], cover_tex: 
 	if cover_tex:
 		tex_rect.texture = cover_tex
 	else:
-		var fallback_tex := load("res://icon.svg") as Texture2D
+		var fallback_tex := load("res://RetroA-Classic Emu/icon.svg") as Texture2D
 		if fallback_tex:
 			tex_rect.texture = fallback_tex
 			tex_rect.modulate = Color(0.55, 0.85, 1.0, 0.85)
@@ -2135,6 +2135,10 @@ func _open_cover_picker_dialog(folder: String, base_name: String, target_tex_rec
 	if file_dialog and file_dialog.theme:
 		dlg.theme = file_dialog.theme
 
+	var covers_dir: String = folder.path_join("covers")
+	DirAccess.make_dir_recursive_absolute(covers_dir)
+	var save_path: String = covers_dir.path_join(base_name + ".png")
+
 	var root_vbox := VBoxContainer.new()
 	root_vbox.custom_minimum_size = Vector2(720, 480)
 	dlg.add_child(root_vbox)
@@ -2159,9 +2163,39 @@ func _open_cover_picker_dialog(folder: String, base_name: String, target_tex_rec
 	btn_search.text = "Suchen"
 	search_hbox.add_child(btn_search)
 
+	var btn_local := Button.new()
+	btn_local.text = "Lokales Bild..."
+	search_hbox.add_child(btn_local)
+
 	var status_lbl := Label.new()
 	status_lbl.text = "Lade Amiga-Datenbank..."
 	root_vbox.add_child(status_lbl)
+
+	btn_local.pressed.connect(func() -> void:
+		var img_dlg := FileDialog.new()
+		img_dlg.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+		img_dlg.access = FileDialog.ACCESS_FILESYSTEM
+		img_dlg.title = "Eigenes Cover-Bild wählen"
+		img_dlg.filters = PackedStringArray(["*.png, *.jpg, *.jpeg, *.webp ; Bilddateien"])
+		if file_dialog and file_dialog.theme:
+			img_dlg.theme = file_dialog.theme
+		img_dlg.file_selected.connect(func(chosen_file: String) -> void:
+			var img := Image.load_from_file(chosen_file)
+			if img and not img.is_empty():
+				img.save_png(save_path)
+				if is_instance_valid(target_tex_rect):
+					target_tex_rect.texture = ImageTexture.create_from_image(img)
+					target_tex_rect.modulate = Color(1, 1, 1, 1)
+				img_dlg.queue_free()
+				dlg.queue_free()
+			else:
+				status_lbl.text = "Fehler: Bilddatei konnte nicht geladen werden."
+				img_dlg.queue_free()
+		)
+		img_dlg.canceled.connect(func() -> void: img_dlg.queue_free())
+		dlg.add_child(img_dlg)
+		img_dlg.popup_centered_ratio(0.75)
+	)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -2199,9 +2233,6 @@ func _open_cover_picker_dialog(folder: String, base_name: String, target_tex_rec
 		status_lbl.text = "%d Treffer gefunden – tippe auf ein Bild zum Übernehmen:" % matches.size()
 		var raw_host: String = ".".join(PackedStringArray(["raw", "githubusercontent", "com"]))
 		var repo_base: String = "https://" + raw_host + "/libretro-thumbnails/Commodore_-_Amiga/master/"
-		var covers_dir: String = folder.path_join("covers")
-		DirAccess.make_dir_recursive_absolute(covers_dir)
-		var save_path: String = covers_dir.path_join(base_name + ".png")
 
 		for m_file in matches:
 			var item_btn := Button.new()

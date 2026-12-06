@@ -21,6 +21,11 @@ Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Ba
   - Eingebauter AROS-Kickstart-Fallback für den sofortigen Start ohne Original-ROMs
 
 ---
+## Screenshots
+
+| Cover-Launcher | Touch-Gamepad & Gameplay | Einstellungen |
+| :---: | :---: | :---: |
+| ![Launcher](screenshots/launcher.png) | ![Gameplay](screenshots/gameplay.png) | ![Einstellungen](screenshots/settings.png) |
 
 ## Installation & Hinweise je Plattform
 

@@ -1,6 +1,10 @@
 # RetroA-Classic Emu
 
+# RetroA-Classic Emu
+
 Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Basis von **Godot 4** und dem **libretro-PUAE-Core** für **Linux**, **Windows 11** und **Android**.
+
+> **English:** A modern, touch- and desktop-friendly **Commodore Amiga Emulator** built with **Godot 4** and **libretro-PUAE** for **Android**, **Linux**, and **Windows 11** — featuring a full-screen cover launcher, virtual touch gamepad, 75-key Amiga keyboard, WHDLoad (`.lha`) support, and built-in AROS Kickstart fallback.
 
 ---
 

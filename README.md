@@ -11,7 +11,7 @@ Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Ba
 - **Vollbild-Cover-Launcher:**
   - Automatischer Start in die Spiele-Bibliothek ab dem zweiten Programmstart
   - Automatische Bündelung von Mehr-Disketten-Spielen (`DF0:` bis `DF3:`)
-  - Offline-Cover-Cache und automatischer Abruf passender Box-Arts, Titelbilder und Screenshots
+  - Offline-Cover-Cache, automatischer Online-Abruf sowie **manuelle Auswahl eigener lokaler Cover-Bilder**
   - Individuelle Hardware-Profile pro Spiel: **Auto / A500 / A600 / A1200** sowie **Kickstart 1.3 – 3.1**
 - **Touch- & Desktop-Steuerung:**
   - Frei verschiebbares virtuelles Touch-Gamepad (automatisch aktiv unter Android)
@@ -19,7 +19,7 @@ Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Ba
   - Fingerfreundliches Wisch-Scrollen und anpassbares HUD
 - **Umfangreiche Hardware-Optionen:**
   - Unterstützung für `.adf`, `.adz`, `.dms`, `.ipf`, `.lha` (WHDLoad) und `.hdf`
-  - Konfigurierbarer Chip-, Slow-, Z2- und Z3-Fast-RAM sowie PAL/NTSC-Umschaltung
+  - Konfigurierbarer Chip-RAM (**bis 8 MB**), Slow-, Z2- und Z3-Fast-RAM sowie PAL/NTSC-Umschaltung
   - Eingebauter AROS-Kickstart-Fallback für den sofortigen Start ohne Original-ROMs
 
 ---
@@ -42,7 +42,7 @@ Ein moderner, touch- und desktopfreundlicher **Commodore Amiga Emulator** auf Ba
 Aus urheberrechtlichen Gründen enthält dieses Repository **keine Kickstart-ROMs und keine Spiele**.
 
 1. **AROS-Fallback (Sofort startklar für Disketten):** Ohne eigene Kickstart-Dateien nutzt der Emulator automatisch das freie AROS-ROM – damit starten Disketten-Images (`.adf`, `.adz`, `.dms`) sofort.
-2. **Original-Kickstart-ROMs (Erforderlich für WHDLoad `.lha` & maximale Kompatibilität):** Für WHDLoad-Archive (`.lha`) werden aus technischen Gründen originale Kickstart-ROMs benötigt. Lege deine legal erworbenen Kickstart-Dateien in das `system/`-Verzeichnis (oder nutze den ROM-Importer im Einstellungsmenü):
+2. **Original-Kickstart-ROMs (Erforderlich für WHDLoad `.lha` & maximale Kompatibilität):** Nutze einfach den **ROM-Importer im Einstellungsmenü** – er erkennt deine Kickstart-Dateien automatisch per MD5-Hash, benennt sie passend für PUAE um und übernimmt eine vorhandene `rom.key` direkt mit erworbenen Kickstart-Dateien in das `system/`-Verzeichnis (oder nutze den ROM-Importer im Einstellungsmenü):
    - `kick34005.A500` (Kickstart 1.3 – Amiga 500)
    - `kick37175.A500` (Kickstart 2.04 – Amiga 500+)
    - `kick37350.A600` (Kickstart 2.05 – Amiga 600)
@@ -55,10 +55,8 @@ Aus urheberrechtlichen Gründen enthält dieses Repository **keine Kickstart-ROM
 ## Verwendete Open-Source-Projekte & Lizenzen
 
 - **Godot Engine 4** – lizenziert unter der [MIT-Lizenz](https://godotengine.org)
-- **libretro-PUAE (UAE / WinUAE)** – lizenziert unter der **GNU General Public License v2 (GPLv2)** ([Quellcode](https://github.com))
-- **libretro-thumbnails** – Community-Cover-Datenbank ([Repository](https://github.com))
-
-- **Entwicklung:** Dieses Projekt wurde mit Unterstützung von KI-Assistenten entwickelt und getestet.
+- **libretro-PUAE (UAE / WinUAE)** – lizenziert unter der **GNU General Public License v2 (GPLv2)** ([Quellcode](https://github.com/libretro/libretro-uae))
+- **libretro-thumbnails** – Community-Cover-Datenbank ([Repository](https://github.com/libretro-thumbnails))
 
 ---
 

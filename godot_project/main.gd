@@ -141,8 +141,8 @@ const COLOR_HUD_GREEN := Color(0.5, 1.0, 0.5, 1.0)    # Exakt wie beim aktiven J
 var audio_playback: AudioStreamGeneratorPlayback = null
 
 # Stufe 0 ("default") gibt dem Amiga 500 exakt seine klassischen 512 KB Chip + 512 KB Slow RAM!
-const CHIP_LABELS = ["512 KB", "1 MB", "1.5 MB", "2 MB"]
-const CHIP_CORE_VALS = ["default", "1MB", "1.5MB", "2MB"]
+const CHIP_LABELS = ["512 KB", "1 MB", "1.5 MB", "2 MB", "4 MB", "8 MB"]
+const CHIP_CORE_VALS = ["1", "2", "3", "4", "8", "16"]
 
 # Jetzt wieder in logischer Reihenfolge: 0 = Aus, 1 = 512 KB (A500 Standard), 2 = 1 MB, 3 = 1.8 MB
 const SLOW_LABELS = ["Kein Slow RAM", "512 KB (Standard)", "1 MB", "1.8 MB"]
@@ -254,7 +254,7 @@ func _ready() -> void:
 		btn_lautstaerke.pressed.connect(func(): tabs.current_tab = 6)
 
 	# Regler-Signale verbinden
-	slider_chip.value_changed.connect(func(v): lbl_chip.text = "Chip RAM: " + CHIP_LABELS[clampi(int(v), 0, 3)])
+	slider_chip.value_changed.connect(func(v): lbl_chip.text = "Chip RAM: " + CHIP_LABELS[clampi(int(v), 0, 5)])
 	slider_slow.value_changed.connect(func(v): lbl_slow.text = "Slow RAM: " + SLOW_LABELS[clampi(int(v), 0, 3)])
 	slider_z2.value_changed.connect(func(v): lbl_z2.text = "Z2 Fast RAM: " + Z2_LABELS[clampi(int(v), 0, 3)])
 	slider_z3.value_changed.connect(func(v): lbl_z3.text = "Z3 Fast RAM: " + Z3_LABELS[clampi(int(v), 0, 3)])
@@ -774,14 +774,13 @@ func _apply_core_settings() -> void:
 		var aros_modell: String = "A1200" if (gewaehltes_modell == "A1200" or is_hdd_or_whd) else "A500+"
 		emulator.set_core_option("puae_model", aros_modell)
 		emulator.set_core_option("puae_kickstart", "aros")
+	# Numerische RAM-Werte für PUAE 5.x (Chip-RAM bis 8 MB Maximum)
+	var chip_nums: Array[String] = ["1", "2", "3", "4", "8", "16"] # 512KB, 1MB, 1.5MB, 2MB, 4MB, 8MB
+	var slow_nums: Array[String] = ["0", "1", "2", "3"]           # 0KB, 512KB, 1MB, 1.8MB
+	var z2_nums: Array[String]   = ["0", "2", "4", "8"]           # 0MB, 2MB, 4MB, 8MB
+	var z3_nums: Array[String]   = ["0", "8", "16", "32"]         # 0MB, 8MB, 16MB, 32MB
 
-	# Numerische RAM-Werte für PUAE 5.x
-	var chip_nums: Array[String] = ["1", "2", "4", "8"]      # 512KB, 1MB, 2MB, 4MB
-	var slow_nums: Array[String] = ["0", "1", "2", "3"]      # 0KB, 512KB, 1MB, 1.5MB
-	var z2_nums: Array[String]   = ["0", "2", "4", "8"]      # 0MB, 2MB, 4MB, 8MB
-	var z3_nums: Array[String]   = ["0", "8", "16", "32"]    # 0MB, 8MB, 16MB, 32MB
-
-	var chip_val: String = chip_nums[clampi(int(slider_chip.value), 0, 3)] if slider_chip else "2"
+	var chip_val: String = chip_nums[clampi(int(slider_chip.value), 0, 5)] if slider_chip else "2"
 	var slow_val: String = slow_nums[clampi(int(slider_slow.value), 0, 3)] if slider_slow else "0"
 	var z2_val: String   = z2_nums[clampi(int(slider_z2.value), 0, 3)] if slider_z2 else "0"
 	var z3_val: String   = z3_nums[clampi(int(slider_z3.value), 0, 3)] if slider_z3 else "0"
@@ -1467,12 +1466,69 @@ func _check_kickroms_and_warn() -> void:
 	add_child(dlg)
 	dlg.popup_centered()
 
+func _detect_puae_kickstart_name(file_path: String) -> String:
+	var fname: String = file_path.get_file()
+	# Bereits exakt benannte PUAE-ROMs direkt übernehmen
+	var valid_names: Array[String] = [
+		"kick34005.A500",
+		"kick37175.A500",
+		"kick37350.A600",
+		"kick39106.A1200",
+		"kick40068.A1200"
+	]
+	for v in valid_names:
+		if fname.to_lower() == v.to_lower():
+			return v
+
+	# 1. Exakte Erkennung über MD5-Hash (Standard-ROMs & Cloanto/Amiga Forever ROMs)
+	var md5_map: Dictionary = {
+		# Kickstart 1.3 (34.005) A500
+		"82a21c1890cae844b3df741f2762d48d": "kick34005.A500",
+		"891e9a547772fe0c6c19b610baf8bc4d": "kick34005.A500", # Cloanto
+		"dc10d7bdd1b6f450773dfb558477c230": "kick34005.A500", # 512KB Overdump
+		# Kickstart 2.04 (37.175) A500+
+		"c3c481160866e60d085e436a24db3617": "kick37175.A500",
+		"3940d5471c5f3f72a30a6e1793c116f4": "kick37175.A500", # Cloanto
+		# Kickstart 2.05 (37.350) A600
+		"465646c9b6729f77eea5314d1f057951": "kick37350.A600",
+		"85ad74194e87c08904327de1a9443b7a": "kick37350.A600", # 37.300
+		"70033828182fffc7ed106e5373a8b89b": "kick37350.A600", # Cloanto
+		# Kickstart 3.0 (39.106) A1200
+		"b7cc148386aa631136f510cd29e42fc3": "kick39106.A1200",
+		"6b47bb75d16514b6a476aa0d73a613a2": "kick39106.A1200", # Cloanto
+		# Kickstart 3.1 (40.068) A1200
+		"646773759326fbac3b2311fd8c8793ee": "kick40068.A1200",
+		"5f8924d013dd57a89cf349f4cdedc6b1": "kick40068.A1200", # Cloanto
+		"9bdedde6a4f33555b4a270c8ca53297d": "kick40068.A1200"  # A4000 3.1 Fallback
+	}
+
+	var file_md5: String = FileAccess.get_md5(file_path).to_lower()
+	if md5_map.has(file_md5):
+		return str(md5_map[file_md5])
+
+	# 2. Fallback-Erkennung über Dateinamen (falls leicht modifiziert / gepatcht)
+	var low: String = fname.to_lower()
+	if low.contains("34.005") or low.contains("34005") or low.contains("1.3") or low.contains("kick13"):
+		return "kick34005.A500"
+	elif low.contains("37.175") or low.contains("37175") or low.contains("2.04") or low.contains("kick204"):
+		return "kick37175.A500"
+	elif low.contains("37.350") or low.contains("37350") or low.contains("37.300") or low.contains("2.05") or low.contains("a600"):
+		return "kick37350.A600"
+	elif low.contains("39.106") or low.contains("39106") or low.contains("3.0") or low.contains("kick30"):
+		return "kick39106.A1200"
+	elif low.contains("40.068") or low.contains("40068") or low.contains("3.1") or low.contains("kick31"):
+		return "kick40068.A1200"
+
+	# Unbekanntes ROM -> Originalname beibehalten
+	return fname
+
+
 func _open_kickrom_importer() -> void:
 	var fd := FileDialog.new()
 	fd.title = "Kickstart-ROMs auswählen (Mehrfachauswahl möglich)"
 	fd.access = FileDialog.ACCESS_FILESYSTEM
 	fd.file_mode = FileDialog.FILE_MODE_OPEN_FILES
-	fd.filters = PackedStringArray(["*.rom, *.ROM, *.A500, *.A600, *.A1200, kick* ; Amiga Kickstart ROMs"])
+	fd.filters = PackedStringArray(["*.rom, *.ROM, *.A500, *.A600, *.A1200, *.key, kick* ; Amiga Kickstart ROMs"])
 
 	var existing_fd := find_child("FileDialog", true, false) as Control
 	if existing_fd and existing_fd.theme:
@@ -1490,14 +1546,34 @@ func _open_kickrom_importer() -> void:
 		var target_dir := _get_kickrom_target_dir()
 		DirAccess.make_dir_recursive_absolute(target_dir)
 		var copied: int = 0
+		var summary_lines: Array[String] = []
+		var copied_rom_key: bool = false
+
 		for src_path in paths:
-			var dest_path := target_dir.path_join(src_path.get_file())
+			var src_name: String = src_path.get_file()
+			var target_name: String = src_name if src_name.to_lower() == "rom.key" else _detect_puae_kickstart_name(src_path)
+			var dest_path := target_dir.path_join(target_name)
 			if DirAccess.copy_absolute(src_path, dest_path) == OK:
 				copied += 1
+				if target_name != src_name:
+					summary_lines.append("• %s  →  %s" % [src_name, target_name])
+				else:
+					summary_lines.append("• %s" % target_name)
+
+			# Falls im gleichen Quellordner eine Cloanto rom.key liegt -> automatisch mitkopieren!
+			if not copied_rom_key:
+				var sibling_key := src_path.get_base_dir().path_join("rom.key")
+				if FileAccess.file_exists(sibling_key):
+					if DirAccess.copy_absolute(sibling_key, target_dir.path_join("rom.key")) == OK:
+						copied_rom_key = true
+						summary_lines.append("• rom.key (automatisch übernommen)")
 
 		var info := AcceptDialog.new()
 		info.title = "Kickstart-Import"
-		info.dialog_text = "%d Kickstart-ROM(s) erfolgreich in den BIOS-Ordner kopiert!" % copied
+		if copied > 0:
+			info.dialog_text = "%d Datei(en) erfolgreich importiert:\n\n%s" % [copied, "\n".join(summary_lines)]
+		else:
+			info.dialog_text = "Keine Dateien kopiert."
 		if fd.theme:
 			info.theme = fd.theme
 		add_child(info)
@@ -1642,11 +1718,11 @@ func _apply_amiga_preset_for_game(profile_mode: String, disk_paths: Array[String
 		target_model = _detect_default_amiga_model(disk_paths)
 
 	if target_model == "a1200":
-		# 3 = A1200, 4 = kick40068.A1200 (Kickstart 3.1)
+		# 3 = A1200, 3 = kick39106.A1200 (Kickstart 3.0), 2 MB Chip-RAM, 8 MB Z2-Fast-RAM
 		if opt_cpu:
 			opt_cpu.select(3)
 		if opt_bios:
-			opt_bios.select(4)
+			opt_bios.select(3)
 		if slider_chip:
 			slider_chip.value = 3
 		if slider_slow:
@@ -1660,7 +1736,7 @@ func _apply_amiga_preset_for_game(profile_mode: String, disk_paths: Array[String
 		if opt_bios:
 			opt_bios.select(2)
 		if slider_chip:
-			slider_chip.value = 3
+			slider_chip.value = 2
 		if slider_slow:
 			slider_slow.value = 0
 		if slider_z2:
